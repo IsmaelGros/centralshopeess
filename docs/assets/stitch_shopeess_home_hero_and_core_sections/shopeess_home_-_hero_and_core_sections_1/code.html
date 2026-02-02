@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html class="light" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Shopeess - Blog: Optimización del proceso de facturación</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&amp;family=Playfair+Display:wght@700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#f08a24",
+                        "navy-dark": "#1F2E4A",
+                        "navy-deep": "#0F172A",
+                        "indigo-rich": "#1E1B4B",
+                        "peach-soft": "#FDEBD0",
+                        "blue-glow": "#3B82F6",
+                        "background-light": "#FAFBFC",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"],
+                        "serif": ["Playfair Display", "serif"],
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "2xl": "1rem",
+                        "3xl": "1.5rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style type="text/tailwindcss">
+        @layer base {
+            body {
+                @apply font-display text-[#1c140d] bg-background-light;
+            }
+            .serif-heading {
+                font-family: 'Playfair Display', serif;
+            }
+            .blog-content p {
+                @apply text-[19px] leading-[1.8] text-gray-700 mb-8;
+            }
+            .blog-content h2 {
+                @apply serif-heading text-3xl md:text-4xl text-navy-dark mt-16 mb-6 font-bold;
+            }
+            .blog-content h3 {
+                @apply serif-heading text-2xl text-navy-dark mt-10 mb-4 font-bold;
+            }
+            .blog-content ul {
+                @apply space-y-4 mb-8 list-none pl-0;
+            }
+            .blog-content li {
+                @apply text-[19px] text-gray-700 flex items-start gap-3;
+            }
+            .blog-content li::before {
+                content: "•";
+                @apply text-primary font-bold text-2xl leading-none;
+            }
+            .glass-card {
+                @apply bg-white/40 backdrop-blur-xl border border-white/40 shadow-xl;
+            }
+            .mesh-gradient {
+                background: radial-gradient(at 0% 0%, #1F2E4A 0%, transparent 50%),
+                            radial-gradient(at 100% 0%, #1E1B4B 0%, transparent 50%),
+                            radial-gradient(at 100% 100%, #111827 0%, transparent 50%),
+                            radial-gradient(at 0% 100%, #1e1b4b 0%, transparent 50%);
+                background-color: #0F172A;
+            }
+            .subtle-grain {
+                background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3%3Ffilter id='noiseFilter'%3E%3FfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3F/filter%3E%3Frect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3F/svg%3E");
+                opacity: 0.02;
+            }
+        }
+    </style>
+</head>
+<body class="bg-background-light">
+<header class="sticky top-0 z-50 w-full bg-white/70 backdrop-blur-md border-b border-white/20">
+<div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+<div class="flex items-center gap-2">
+<div class="text-primary">
+<svg class="w-8 h-8" fill="currentColor" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+<path d="M4 42.4379C4 42.4379 14.0962 36.0744 24 41.1692C35.0664 46.8624 44 42.2078 44 42.2078L44 7.01134C44 7.01134 35.068 11.6577 24.0031 5.96913C14.0971 0.876274 4 7.27094 4 7.27094L4 42.4379Z"></path>
+</svg>
+</div>
+<span class="text-2xl font-black tracking-tight text-navy-dark">Shopeess</span>
+</div>
+<nav class="hidden lg:flex items-center gap-8 text-[#1c140d]">
+<a class="text-sm font-semibold hover:text-primary transition-colors" href="#">Inicio</a>
+<a class="text-sm font-semibold hover:text-primary transition-colors" href="#">Cómo funciona</a>
+<a class="text-sm font-semibold hover:text-primary transition-colors" href="#">Beneficios</a>
+<a class="text-sm font-semibold hover:text-primary transition-colors" href="#">Para quién</a>
+<a class="text-sm font-semibold text-primary transition-colors" href="#">Blog</a>
+<a class="flex items-center gap-1 text-sm font-semibold hover:text-primary transition-colors" href="#">
+                    Tienda
+                    <span class="material-symbols-outlined text-sm">open_in_new</span>
+</a>
+</nav>
+<div class="flex items-center gap-4">
+<button class="bg-primary text-white px-6 py-2.5 rounded-lg text-sm font-bold shadow-lg shadow-primary/20 hover:scale-105 active:scale-95 transition-all">
+                    Solicitar demo
+                </button>
+</div>
+</div>
+</header>
+<section class="mesh-gradient py-24 md:py-32 relative overflow-hidden">
+<div class="absolute top-1/4 -left-20 w-96 h-96 bg-blue-glow/20 rounded-full blur-[120px] pointer-events-none"></div>
+<div class="absolute bottom-1/4 -right-20 w-80 h-80 bg-primary/20 rounded-full blur-[100px] pointer-events-none"></div>
+<div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-indigo-rich/40 rounded-full blur-[140px] pointer-events-none"></div>
+<div class="max-w-4xl mx-auto px-6 relative z-10 text-center lg:text-left">
+<span class="inline-block bg-primary text-white px-4 py-1.5 rounded-full text-[10px] font-black tracking-[0.2em] mb-8 uppercase shadow-lg shadow-primary/30">
+                Mejoras
+            </span>
+<h1 class="serif-heading text-white text-4xl md:text-7xl leading-[1.1] font-bold mb-8">
+                Shopeess optimiza el proceso de facturación para proveedores
+            </h1>
+<div class="flex items-center justify-center lg:justify-start gap-4 mb-10">
+<span class="text-white/70 text-sm font-medium">31 de Enero, 2026</span>
+<span class="w-1 h-1 bg-white/40 rounded-full"></span>
+<span class="text-white/70 text-sm font-medium">Lectura de 8 min</span>
+</div>
+<p class="text-white/90 text-xl md:text-2xl leading-relaxed max-w-3xl font-light">
+                Nuestra última actualización introduce un sistema de trazabilidad automatizada que reduce los tiempos de conciliación en un 45% y elimina errores manuales.
+            </p>
+</div>
+</section>
+<article class="relative py-24 px-6 overflow-hidden">
+<div class="absolute inset-0 bg-gradient-to-b from-white via-background-light to-white pointer-events-none"></div>
+<div class="absolute inset-0 subtle-grain pointer-events-none"></div>
+<div class="max-w-3xl mx-auto blog-content relative z-10">
+<p class="first-letter:text-5xl first-letter:font-serif first-letter:font-bold first-letter:text-navy-dark first-letter:mr-3 first-letter:float-left">
+                En el complejo ecosistema de las estaciones de servicio, la facturación ha sido históricamente un cuello de botella crítico. Los proveedores se enfrentan a procesos manuales, discrepancias en los pedidos y una falta de visibilidad en el estado de los pagos que ralentiza la liquidez operativa.
+            </p>
+<p>
+                Shopeess nace para resolver estas fricciones. Con nuestra nueva funcionalidad de optimización de facturación, estamos redefiniendo cómo fluye el capital y la información entre las partes interesadas.
+            </p>
+<h2>Hacia una transparencia absoluta</h2>
+<p>
+                La digitalización no solo consiste en pasar el papel a la pantalla; se trata de rediseñar el flujo de trabajo para que el dato sea la única fuente de verdad. El nuevo módulo permite:
+            </p>
+<ul class="bg-white/50 p-8 rounded-3xl border border-gray-100 shadow-sm">
+<li>Sincronización automática de albaranes y facturas finales.</li>
+<li>Validación inteligente de precios pactados vs. precios facturados.</li>
+<li>Notificaciones en tiempo real sobre la recepción y aprobación de documentos.</li>
+<li>Integración directa con los sistemas contables más utilizados en el sector.</li>
+</ul>
+<h3>Beneficios para la gestión financiera</h3>
+<p>
+                Para los directores financieros y propietarios de estaciones de servicio, esta mejora significa un control riguroso sobre el gasto. Ya no es necesario dedicar horas a cruzar datos de facturas con pedidos realizados hace semanas; el sistema lo hace de forma instantánea.
+            </p>
+<div class="my-20 relative group">
+<div class="absolute -inset-1 bg-gradient-to-r from-primary/20 to-blue-glow/20 rounded-[2rem] blur opacity-75"></div>
+<div class="glass-card rounded-[2rem] p-10 md:p-14 text-center relative overflow-hidden">
+<div class="absolute top-0 right-0 w-32 h-32 bg-primary/10 rounded-full blur-3xl"></div>
+<div class="absolute bottom-0 left-0 w-32 h-32 bg-blue-glow/10 rounded-full blur-3xl"></div>
+<h4 class="serif-heading text-3xl md:text-4xl text-navy-dark font-bold mb-6">¿Quiere ver cómo aplica a su caso?</h4>
+<p class="text-gray-600 mb-10 max-w-lg mx-auto text-lg">Solicite una demostración personalizada según su perfil para descubrir todo el potencial de Shopeess.</p>
+<div class="flex flex-col sm:flex-row justify-center gap-6">
+<button class="bg-primary text-white px-10 py-4 rounded-xl font-bold shadow-xl shadow-primary/30 hover:bg-primary/90 hover:-translate-y-1 transition-all flex items-center justify-center gap-3">
+<span class="material-symbols-outlined">local_gas_station</span>
+                            Demo Estación
+                        </button>
+<button class="bg-navy-dark text-white px-10 py-4 rounded-xl font-bold shadow-xl shadow-navy-dark/20 hover:bg-navy-dark/90 hover:-translate-y-1 transition-all flex items-center justify-center gap-3">
+<span class="material-symbols-outlined">factory</span>
+                            Demo Proveedor
+                        </button>
+</div>
+</div>
+</div>
+<p>
+                En conclusión, la eficiencia en la facturación es el pilar sobre el que se construye una relación de confianza sólida entre proveedores y clientes. Shopeess continúa liderando la transformación digital del sector energético con soluciones que aportan claridad donde antes había confusión.
+            </p>
+<div class="mt-24 pt-20 border-t border-gray-100 text-center">
+<div class="bg-gradient-to-br from-navy-deep via-navy-dark to-indigo-rich rounded-[2.5rem] p-12 md:p-20 relative overflow-hidden">
+<div class="absolute top-0 right-0 w-64 h-64 bg-primary/10 rounded-full blur-[100px]"></div>
+<div class="relative z-10">
+<p class="text-white/90 text-xl md:text-2xl mb-12 max-w-2xl mx-auto leading-relaxed">
+                            Optimice hoy mismo la gestión de su negocio y únase a las más de 500 estaciones que ya confían en nuestra tecnología.
+                        </p>
+<div class="flex flex-col sm:flex-row items-center justify-center gap-6">
+<button class="w-full sm:w-auto bg-primary text-white px-12 py-5 rounded-xl text-lg font-bold shadow-2xl shadow-primary/40 hover:scale-105 active:scale-95 transition-all">
+                                Solicitar demo gratuita
+                            </button>
+<button class="w-full sm:w-auto text-white font-bold px-12 py-5 hover:text-primary transition-all flex items-center justify-center gap-2 group">
+<span class="material-symbols-outlined transition-transform group-hover:-translate-x-1">arrow_back</span>
+                                Volver al blog
+                            </button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</article>
+<footer class="bg-white py-20 px-6 border-t border-gray-100">
+<div class="max-w-7xl mx-auto">
+<div class="grid grid-cols-1 md:grid-cols-4 gap-12 mb-16">
+<div class="md:col-span-1">
+<div class="flex items-center gap-2 mb-8">
+<div class="text-primary">
+<svg class="w-6 h-6" fill="currentColor" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+<path d="M4 42.4379C4 42.4379 14.0962 36.0744 24 41.1692C35.0664 46.8624 44 42.2078 44 42.2078L44 7.01134C44 7.01134 35.068 11.6577 24.0031 5.96913C14.0971 0.876274 4 7.27094 4 7.27094L4 42.4379Z"></path>
+</svg>
+</div>
+<h2 class="text-xl font-bold text-navy-dark tracking-tight">Shopeess</h2>
+</div>
+<p class="text-gray-500 text-sm leading-relaxed">
+                        La central de compras líder para el sector energético. Eficiencia, control y trazabilidad en un solo lugar.
+                    </p>
+</div>
+<div>
+<h4 class="font-bold text-navy-dark mb-8 text-sm uppercase tracking-widest">Plataforma</h4>
+<ul class="space-y-4 text-sm text-gray-600">
+<li><a class="hover:text-primary transition-colors" href="#">Cómo funciona</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Para estaciones</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Para proveedores</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Precios</a></li>
+</ul>
+</div>
+<div>
+<h4 class="font-bold text-navy-dark mb-8 text-sm uppercase tracking-widest">Compañía</h4>
+<ul class="space-y-4 text-sm text-gray-600">
+<li><a class="hover:text-primary transition-colors" href="#">Sobre nosotros</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Blog</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Contacto</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Prensa</a></li>
+</ul>
+</div>
+<div>
+<h4 class="font-bold text-navy-dark mb-8 text-sm uppercase tracking-widest">Legal</h4>
+<ul class="space-y-4 text-sm text-gray-600">
+<li><a class="hover:text-primary transition-colors" href="#">Privacidad</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Términos de uso</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Cookies</a></li>
+</ul>
+</div>
+</div>
+<div class="pt-8 border-t border-gray-100 flex flex-col md:row justify-between items-center gap-6">
+<div class="text-gray-400 text-xs tracking-wider">
+                    © 2026 SHOPEESS S.L. TODOS LOS DERECHOS RESERVADOS.
+                </div>
+<div class="flex gap-8">
+<a class="text-gray-400 hover:text-primary transition-all scale-100 hover:scale-110" href="#"><span class="material-symbols-outlined">share</span></a>
+<a class="text-gray-400 hover:text-primary transition-all scale-100 hover:scale-110" href="#"><span class="material-symbols-outlined">alternate_email</span></a>
+<a class="text-gray-400 hover:text-primary transition-all scale-100 hover:scale-110" href="#"><span class="material-symbols-outlined">hub</span></a>
+</div>
+</div>
+</div>
+</footer>
+
+</body></html>

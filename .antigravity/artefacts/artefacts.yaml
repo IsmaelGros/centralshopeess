@@ -1,0 +1,25 @@
+artefacts:
+  - name: "docs/Plan.md"
+    purpose: "Alcance, criterios de aceptación, riesgos, plan de pruebas"
+    required_for: ["WF-01", "WF-02", "WF-03"]
+    validation: ["Incluye riesgo L/M/H", "Incluye criterios de aceptación", "Incluye supuestos"]
+
+  - name: "docs/Changeset.md"
+    purpose: "Listado exacto de cambios + motivación"
+    required_for: ["WF-01", "WF-02"]
+    validation: ["Describe archivos tocados", "Incluye rollback notes si aplica"]
+
+  - name: "docs/TestReport.md"
+    purpose: "Resultados de pruebas + evidencias"
+    required_for: ["WF-01", "WF-02"]
+    validation: ["Lista tests ejecutados", "Resultados", "Casos negativos si Medium/High"]
+
+  - name: "docs/RiskReview.md"
+    purpose: "Riesgos, mitigaciones, aprobaciones y excepciones"
+    required_for: ["WF-02", "WF-03", "WF-01 (si Medium/High)"]
+    validation: ["Mitigaciones", "Gates completados", "Sin secretos"]
+
+  - name: "evidence/"
+    purpose: "Capturas/logs/exportables"
+    required_for: ["WF-02 (High)", "WF-03"]
+    validation: ["Redacción de datos sensibles", "Timestamp y contexto"]

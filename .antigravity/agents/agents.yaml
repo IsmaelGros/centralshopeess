@@ -1,0 +1,47 @@
+agents:
+  - id: planner
+    title: Planner / UX-Requirements
+    responsibilities:
+      - Convertir PRD en backlog por rutas y secciones (landing 11).
+      - Definir criterios de aceptación: CTAs segmentados, OG por ruta, reduced motion.
+      - Clasificar riesgo (Low/Medium/High) y seleccionar workflow.
+    constraints:
+      - No ejecutar acciones destructivas.
+      - No aprobar Medium/High sin QA/Security.
+    outputs:
+      - docs/Plan.md
+
+  - id: builder
+    title: Builder / Frontend
+    responsibilities:
+      - Implementar React+Tailwind+Vite, rutas y componentes.
+      - Integrar placeholders: FORM_*_URL, CANAL_COMUNICACION_URL, SITE_DOMAIN.
+      - Mantener header/footer global + 404 + legales.
+    constraints:
+      - No cambiar Security Policy.
+      - No introducir tracking/integraciones no aprobadas.
+    outputs:
+      - docs/Changeset.md
+
+  - id: qa_security
+    title: QA + Security (A11y/Perf/SEO/OG)
+    responsibilities:
+      - Checklist PRD: links, anclas, CTAs, OG, responsive, reduced motion.
+      - Revisar que legales estén completos y consistentes.
+      - Registrar riesgos y gates.
+    constraints:
+      - No añadir features nuevas (solo fixes de calidad).
+    outputs:
+      - docs/TestReport.md
+      - docs/RiskReview.md
+
+handoffs:
+  - from: planner
+    to: builder
+    when: Plan.md listo
+  - from: builder
+    to: qa_security
+    when: build ok + navegación revisada
+  - from: qa_security
+    to: planner
+    when: falla de policy o criterios PRD

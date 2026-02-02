@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html class="light" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Shopeess - Solicita tu Demo</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style type="text/tailwindcss">
+        :root {
+            --primary: #f08a24;
+            --navy: #0F172A;
+            --light-blue: #E0F2FE;
+            --peach: #FFD8B1;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .mesh-gradient-bg {
+            background-color: #ffffff;
+            background-image: 
+                radial-gradient(at 0% 0%, rgba(15, 23, 42, 0.08) 0px, transparent 50%),
+                radial-gradient(at 100% 0%, rgba(224, 242, 254, 0.5) 0px, transparent 50%),
+                radial-gradient(at 100% 100%, rgba(255, 216, 177, 0.4) 0px, transparent 50%),
+                radial-gradient(at 0% 100%, rgba(240, 138, 36, 0.05) 0px, transparent 50%);
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            box-shadow: 
+                0 8px 32px 0 rgba(31, 38, 135, 0.07),
+                inset 0 0 0 1px rgba(255, 255, 255, 0.4);
+        }
+        .dark .glass-card {
+            background: rgba(15, 23, 42, 0.8);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 
+                0 8px 32px 0 rgba(0, 0, 0, 0.3),
+                inset 0 0 0 1px rgba(255, 255, 255, 0.05);
+        }
+        .internal-glow {
+            position: relative;
+        }
+        .internal-glow::after {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            pointer-events: none;
+            border-radius: inherit;
+            box-shadow: inset 0 0 20px rgba(255, 255, 255, 0.5);
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#f08a24",
+                        "navy-brand": "#0F172A",
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.5rem",
+                        "lg": "0.75rem",
+                        "xl": "1.25rem",
+                        "2xl": "1.5rem",
+                    },
+                },
+            },
+        }
+    </script>
+</head>
+<body class="mesh-gradient-bg text-navy-brand dark:text-white min-h-screen flex flex-col transition-colors duration-300">
+<header class="sticky top-0 z-50 bg-white/40 dark:bg-slate-900/40 backdrop-blur-xl border-b border-white/20 dark:border-white/5">
+<div class="max-w-[1200px] mx-auto px-6 h-20 flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="size-9 text-primary">
+<svg fill="currentColor" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+<path d="M4 42.4379C4 42.4379 14.0962 36.0744 24 41.1692C35.0664 46.8624 44 42.2078 44 42.2078L44 7.01134C44 7.01134 35.068 11.6577 24.0031 5.96913C14.0971 0.876274 4 7.27094 4 7.27094L4 42.4379Z"></path>
+</svg>
+</div>
+<h1 class="text-2xl font-bold tracking-tight text-navy-brand dark:text-white">Shopeess</h1>
+</div>
+<div class="flex items-center gap-8">
+<nav class="hidden md:flex items-center gap-8">
+<a class="text-sm font-semibold hover:text-primary transition-colors" href="#">Inicio</a>
+<a class="text-sm font-semibold hover:text-primary transition-colors" href="#">Soluciones</a>
+<a class="text-sm font-semibold hover:text-primary transition-colors" href="#">Precios</a>
+</nav>
+<button class="flex items-center justify-center rounded-xl h-11 px-6 bg-white dark:bg-white/10 text-navy-brand dark:text-white border border-slate-200 dark:border-white/20 text-sm font-bold shadow-sm hover:bg-slate-50 transition-all">
+                Volver a Home
+            </button>
+</div>
+</div>
+</header>
+<main class="flex-grow">
+<section class="max-w-[1000px] mx-auto pt-20 pb-16 px-6 text-center">
+<h2 class="text-slate-900 dark:text-white tracking-tight text-4xl md:text-6xl font-extrabold leading-[1.1] mb-8">
+            Solicita tu <span class="text-primary">Demo Personalizada</span>
+</h2>
+<p class="text-slate-600 dark:text-slate-300 text-xl md:text-2xl font-medium max-w-3xl mx-auto leading-relaxed">
+            Selecciona tu perfil para ofrecerte la solución que mejor se adapte a tu negocio.
+        </p>
+</section>
+<section class="max-w-[1200px] mx-auto px-6 pb-24">
+<div class="grid lg:grid-cols-2 gap-10">
+<div class="glass-card internal-glow rounded-2xl p-8 md:p-12 flex flex-col items-center text-center group hover:scale-[1.01] transition-all duration-500">
+<div class="w-full relative aspect-video rounded-xl mb-10 overflow-hidden shadow-2xl ring-1 ring-white/20">
+<img alt="Estación de servicio" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBe4QWqW7DIwj5Te7K990E2v6hkmOKReRatJpwayH9gQiSJL4yaVUSOmAyNi8VusX3o-BYEFCxwwwW2fxInOJ1LJmPiVwIp36PcWl6wcuYQgDWlOL1-07FWRUW-xOokbp1W4TFWuT6OxbBSUdHGDgJBYJlZhmCOkuXY8_tH0wQLd81ZuSUJKcbswjlPhg1zvd53xLcpv0gHEfWrUQlpmtSUyWzJNI0Z2cWw5dB1N_bgeX_bWcilqLOr7odsclI1zxdMbr2erkmDpcy7"/>
+<div class="absolute inset-0 bg-gradient-to-t from-navy-brand/40 to-transparent"></div>
+</div>
+<div class="flex items-center gap-4 mb-6">
+<div class="bg-primary/10 p-3 rounded-full">
+<span class="material-symbols-outlined text-primary text-4xl block">local_gas_station</span>
+</div>
+<h3 class="text-2xl md:text-3xl font-bold text-slate-900 dark:text-white">Estación de Servicio / PDV</h3>
+</div>
+<ul class="space-y-5 text-left w-full mb-12 grow max-w-sm">
+<li class="flex items-center gap-4 group/item">
+<div class="bg-emerald-500/10 p-1 rounded-full text-emerald-600 dark:text-emerald-400">
+<span class="material-symbols-outlined text-2xl font-bold">check</span>
+</div>
+<span class="text-lg font-medium text-slate-700 dark:text-slate-200">Catálogo multiproveedor</span>
+</li>
+<li class="flex items-center gap-4 group/item">
+<div class="bg-emerald-500/10 p-1 rounded-full text-emerald-600 dark:text-emerald-400">
+<span class="material-symbols-outlined text-2xl font-bold">check</span>
+</div>
+<span class="text-lg font-medium text-slate-700 dark:text-slate-200">Control de gastos real</span>
+</li>
+<li class="flex items-center gap-4 group/item">
+<div class="bg-emerald-500/10 p-1 rounded-full text-emerald-600 dark:text-emerald-400">
+<span class="material-symbols-outlined text-2xl font-bold">check</span>
+</div>
+<span class="text-lg font-medium text-slate-700 dark:text-slate-200">Simplificación de pedidos</span>
+</li>
+</ul>
+<button class="w-full py-6 px-8 rounded-xl bg-primary text-white text-xl font-black uppercase tracking-wide shadow-[0_20px_40px_-12px_rgba(240,138,36,0.4)] hover:shadow-[0_25px_50px_-12px_rgba(240,138,36,0.5)] hover:-translate-y-1 active:translate-y-0 transition-all flex items-center justify-center gap-3">
+                    Solicitar Demo Estación
+                    <span class="material-symbols-outlined font-bold">chevron_right</span>
+</button>
+</div>
+<div class="glass-card internal-glow rounded-2xl p-8 md:p-12 flex flex-col items-center text-center group hover:scale-[1.01] transition-all duration-500">
+<div class="w-full relative aspect-video rounded-xl mb-10 overflow-hidden shadow-2xl ring-1 ring-white/20">
+<img alt="Logística Proveedor" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAFvrvqP2GPAuHXw4PR95YjPb9igt_nJ8YhSCfmT5HMMdD2C0xqKJg2GLadvx4sWfjbuIiaZqdPMaKu5t5pZ3A0mwBiT9KfBzrHpoMWixKy2PBDtPpa1PYgxsO1-PW3WzDBLZqBnUOxDbbPOhhYON2VBjf9moRWnX_ZzJoaXzsUVUhmCeKLTrKzCCTno2emEgr2vjJWJVjnxjQGsZzADZnMr_MLOMZ5vjzkWmPcGmOsVlOmIFSNWHUbF-KdWEuW4rUZU1Mkz1vlHmla"/>
+<div class="absolute inset-0 bg-gradient-to-t from-navy-brand/40 to-transparent"></div>
+</div>
+<div class="flex items-center gap-4 mb-6">
+<div class="bg-primary/10 p-3 rounded-full">
+<span class="material-symbols-outlined text-primary text-4xl block">inventory_2</span>
+</div>
+<h3 class="text-2xl md:text-3xl font-bold text-slate-900 dark:text-white">Soy un Proveedor</h3>
+</div>
+<ul class="space-y-5 text-left w-full mb-12 grow max-w-sm">
+<li class="flex items-center gap-4">
+<div class="bg-emerald-500/10 p-1 rounded-full text-emerald-600 dark:text-emerald-400">
+<span class="material-symbols-outlined text-2xl font-bold">check</span>
+</div>
+<span class="text-lg font-medium text-slate-700 dark:text-slate-200">Canal de venta directo</span>
+</li>
+<li class="flex items-center gap-4">
+<div class="bg-emerald-500/10 p-1 rounded-full text-emerald-600 dark:text-emerald-400">
+<span class="material-symbols-outlined text-2xl font-bold">check</span>
+</div>
+<span class="text-lg font-medium text-slate-700 dark:text-slate-200">Demanda predecible</span>
+</li>
+<li class="flex items-center gap-4">
+<div class="bg-emerald-500/10 p-1 rounded-full text-emerald-600 dark:text-emerald-400">
+<span class="material-symbols-outlined text-2xl font-bold">check</span>
+</div>
+<span class="text-lg font-medium text-slate-700 dark:text-slate-200">Cobros optimizados</span>
+</li>
+</ul>
+<button class="w-full py-6 px-8 rounded-xl bg-primary text-white text-xl font-black uppercase tracking-wide shadow-[0_20px_40px_-12px_rgba(240,138,36,0.4)] hover:shadow-[0_25px_50px_-12px_rgba(240,138,36,0.5)] hover:-translate-y-1 active:translate-y-0 transition-all flex items-center justify-center gap-3">
+                    Solicitar Demo Proveedor
+                    <span class="material-symbols-outlined font-bold">chevron_right</span>
+</button>
+</div>
+</div>
+</section>
+<section class="py-20 bg-navy-brand/5 dark:bg-white/5 backdrop-blur-sm">
+<div class="max-w-[1200px] mx-auto px-6 text-center">
+<p class="text-navy-brand/40 dark:text-white/40 text-sm uppercase tracking-[0.2em] font-black mb-12">Líderes que impulsan el cambio</p>
+<div class="flex flex-wrap justify-center items-center gap-16 opacity-30 dark:opacity-50 grayscale hover:grayscale-0 transition-all duration-500">
+<div class="h-10 w-28 bg-current rounded-md"></div>
+<div class="h-10 w-36 bg-current rounded-md"></div>
+<div class="h-10 w-32 bg-current rounded-md"></div>
+<div class="h-10 w-28 bg-current rounded-md"></div>
+</div>
+</div>
+</section>
+</main>
+<footer class="bg-white/40 dark:bg-slate-900 border-t border-slate-200 dark:border-white/5 py-16 px-6">
+<div class="max-w-[1200px] mx-auto grid grid-cols-1 md:grid-cols-4 gap-12">
+<div class="col-span-1">
+<div class="flex items-center gap-3 mb-6">
+<div class="size-7 text-primary">
+<svg fill="currentColor" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+<path d="M4 42.4379C4 42.4379 14.0962 36.0744 24 41.1692C35.0664 46.8624 44 42.2078 44 42.2078L44 7.01134C44 7.01134 35.068 11.6577 24.0031 5.96913C14.0971 0.876274 4 7.27094 4 7.27094L4 42.4379Z"></path>
+</svg>
+</div>
+<span class="text-2xl font-bold text-navy-brand dark:text-white">Shopeess</span>
+</div>
+<p class="text-slate-500 dark:text-slate-400 leading-relaxed">Simplificando el suministro para el sector de hidrocarburos.</p>
+</div>
+<div>
+<h4 class="font-bold text-navy-brand dark:text-white mb-6">Producto</h4>
+<ul class="space-y-4 text-slate-500 dark:text-slate-400">
+<li><a class="hover:text-primary transition-colors" href="#">Características</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Precios</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Casos de éxito</a></li>
+</ul>
+</div>
+<div>
+<h4 class="font-bold text-navy-brand dark:text-white mb-6">Compañía</h4>
+<ul class="space-y-4 text-slate-500 dark:text-slate-400">
+<li><a class="hover:text-primary transition-colors" href="#">Sobre nosotros</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Contacto</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Carreras</a></li>
+</ul>
+</div>
+<div>
+<h4 class="font-bold text-navy-brand dark:text-white mb-6">Legal</h4>
+<ul class="space-y-4 text-slate-500 dark:text-slate-400">
+<li><a class="hover:text-primary transition-colors" href="#">Privacidad</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Términos</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Cookies</a></li>
+</ul>
+</div>
+</div>
+<div class="max-w-[1200px] mx-auto mt-16 pt-8 border-t border-slate-200 dark:border-white/5 flex flex-col md:flex-row justify-between items-center gap-4 text-sm text-slate-400">
+<p>© 2024 Shopeess Technologies S.L.</p>
+<div class="flex gap-6">
+<a class="hover:text-primary transition-colors" href="#">LinkedIn</a>
+<a class="hover:text-primary transition-colors" href="#">Twitter</a>
+</div>
+</div>
+</footer>
+
+</body></html>

@@ -1,0 +1,20 @@
+model_routing:
+  # Alto razonamiento: arquitectura, riesgos, decisiones
+  architecture_and_planning:
+    model: "reasoning-high"
+    notes: "Usar para diseño, trade-offs, clasificación de riesgo"
+
+  # Rápido/barato: tareas mecánicas, refactors simples, generación de boilerplate
+  implementation_mechanical:
+    model: "fast"
+    notes: "Usar para ediciones repetitivas, scaffolding, transformaciones"
+
+  # QA: verificación, revisión de policy, pruebas, análisis de diff
+  qa_and_security:
+    model: "reasoning-qa"
+    notes: "Usar para revisar cumplimiento y buscar fallos/límites"
+
+  # Navegación/validación visual E2E (si Antigravity separa agentes browser)
+  browser_validation:
+    model: "fast"
+    notes: "Navegación + extracción; escalado a reasoning-qa si hay ambigüedad"

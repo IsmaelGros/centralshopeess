@@ -1,0 +1,15 @@
+handoffs:
+  - from: planner
+    to: builder
+    when: "Plan.md aprobado internamente"
+    deliverables: ["docs/Plan.md"]
+
+  - from: builder
+    to: qa_security
+    when: "Cambios listos + pruebas locales"
+    deliverables: ["docs/Changeset.md", "tests/results/* (si aplica)"]
+
+  - from: qa_security
+    to: planner
+    when: "Falla de policy o riesgo no mitigado"
+    deliverables: ["docs/TestReport.md", "docs/RiskReview.md"]

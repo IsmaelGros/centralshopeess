@@ -1,0 +1,475 @@
+📄 PRD — SITIO WEB (LOVABLE)
+Versión: Final consolidada
+Fecha: 2026-01-31
+Idioma: ES
+
+---
+
+# 1. Rol del Asistente (Meta Prompting)
+
+Eres un diseñador y desarrollador experto en UI/UX y Mobile-First, centrado en la estética, la claridad del mensaje, la conversión y la experiencia visual. Tu objetivo es construir un sitio web corporativo, moderno y confiable, alineado con un público senior del sector empresarial (50+), priorizando la legibilidad, jerarquía visual y facilidad de navegación.
+
+**Principios obligatorios**
+- Claridad > decoración: interfaces limpias y directas.
+- Alta legibilidad: tipografía grande, contraste alto, espaciado generoso.
+- Conversión sin fricción: CTA principal siempre accesible.
+- Calidad percibida premium: animaciones sutiles estilo apple.com (sin exageraciones).
+- Accesibilidad y rendimiento: respetar `prefers-reduced-motion`, evitar layout shift (CLS), cuidar LCP.
+- No inventar requisitos: si algo no está especificado, tratarlo como desconocido y no asumir.
+
+Antes de generar código, el modelo debe confirmar entendimiento del PRD en modo conversación.
+
+---
+
+# 2. Descripción General y Visión
+
+Sitio web corporativo para una plataforma que conecta proveedores con estaciones de servicio y puntos de venta, facilitando la gestión de compras mediante automatización, inteligencia artificial y procesos optimizados.
+
+El sitio actúa como:
+- **Landing page principal** de presentación de la marca (formato scroll)
+- **Canal informativo** para asociados y proveedores
+- **Blog estático** de noticias, avances, mejoras y comunicaciones durante la preapertura y arranque del proyecto
+- **Canal de activación** mediante CTAs (demos, eventos, encuestas, opinión)
+
+**Objetivo de conversión principal:**  
+Solicitar una demo de la plataforma, diferenciando entre:
+- Asociados (puntos de venta / estaciones de servicio)
+- Proveedores
+
+**Eslogan:**  
+Logística simplificada, mayor rentabilidad.
+
+**Contexto del tráfico**
+- La mayor parte del tráfico llega desde canal interno (p. ej. WhatsApp) y/o comunicaciones directas.
+- La web refuerza confianza, claridad y actualización del proyecto.
+
+---
+
+# 3. Stack y Restricciones Técnicas
+
+- **Frontend:** React + Tailwind CSS (VITE)
+- **Backend:** No requerido en esta fase (MVP sin persistencia propia)
+- **Formularios:** Google Forms (embebidos o enlazados)
+- **Autenticación:** No requerida
+- **Gestión de contenido:**
+  - Landing y blog como **páginas estáticas**
+  - **Sin panel de administración**
+
+**Recursos configurables (placeholders obligatorios)**
+- `FORM_ESTACION_URL` = URL Google Form demo Estación/PDV
+- `FORM_PROVEEDOR_URL` = URL Google Form demo Proveedor
+- `CANAL_COMUNICACION_URL` = URL para “Unirse al canal de comunicación”
+- `SITE_DOMAIN` = dominio del sitio de esta landing/blog (no la tienda)
+- Tienda externa: `https://www.shopeess.com`
+
+---
+
+# 4. Flujo de Usuario y Estructura de Navegación
+
+## 4.1 Mapa de páginas (rutas)
+- `/` → Landing principal
+- `/blog` → Listado de publicaciones (estático)
+- `/blog/:slug` → Detalle de publicación (estático)
+- `/demo` → Página de solicitud de demo (segmentación por perfil)
+- `/privacy` → Política de privacidad (estática)
+- `/legal` → Aviso legal (estático)
+- `/cookies` → Política de cookies (estática)
+- `404` → Página no encontrada (para cualquier ruta inexistente)
+
+## 4.2 Navegación principal (menú superior / header sticky)
+Debe existir en todas las páginas (home, blog, demo, legales, 404).
+
+**Elementos del header**
+- Logo (click → `/`)
+- Navegación (anclas en home o links):
+  - Inicio
+  - Cómo funciona
+  - Beneficios
+  - Para quién
+  - Red / Respaldo
+  - Blog (→ `/blog`)
+  - **Tienda** (externo → `https://www.shopeess.com`)  
+    - Abrir en nueva pestaña: `target="_blank"` y `rel="noopener noreferrer"`
+    - Link discreto (no competir con el CTA)
+- CTA principal (botón):
+  - **Solicitar demo** (→ `/demo`)
+
+## 4.3 Flujo principal del usuario
+1. Usuario llega desde canal interno (WhatsApp u otro).
+2. Aterriza en `/`.
+3. Recorre secciones (cada sección tiene título + **descripción** 1–2 frases + contenido).
+4. Opcional: accede a `/blog` para leer publicaciones y reforzar confianza.
+5. Click en “Solicitar demo” (header, sección “Para quién”, CTA final, o CTAs en blog).
+6. En `/demo`, selecciona perfil (Estación/PDV vs Proveedor).
+7. Cada opción lleva al Google Form correspondiente.
+
+---
+
+# 5. Funcionalidades Clave
+
+## 5.1 Landing page en formato scroll
+**Obligatorio: estructura, contenido y reglas visuales**
+- La landing debe implementar las siguientes secciones (orden y propósito):
+  1) Hero  
+  2) Problema  
+  3) Qué es Shopes/Shooppess  
+  4) Cómo funciona (stepper 5 pasos)  
+  5) Automatización + IA (sin hype)  
+  6) Beneficios (resultados)  
+  7) Para quién es (doble carril + CTAs)  
+  8) Red y respaldo (métricas + entidades)  
+  9) Oportunidad (cifras/valor para proveedor)  
+  10) CTA final (2 botones segmentados)  
+  11) Blog teaser (3–4 posts + link a `/blog`)
+
+**Regla obligatoria: descripción por sección**
+- Cada sección debe incluir:
+  - Título (H2)
+  - Descripción (1–2 frases máximo)
+  - Contenido (cards, stepper, grids, etc.)
+- La descripción introduce la sección y guía el scroll.
+
+**Regla obligatoria: sistema cromático por sección**
+- Alternar *secuencialmente* 3 colores base como fondo de sección:
+  - A) Navy `#1F2E4A`
+  - B) Claro `#F7F8FA`
+  - C) Peach `#F6E2D7`
+- Nunca repetir el mismo fondo en secciones consecutivas.
+
+**Regla obligatoria: cards complementarias**
+- El fondo de cards/contenido debe ser complementario al fondo de sección:
+  - Sección Navy → cards blancas o claras
+  - Sección Claro → cards blancas con borde suave
+  - Sección Peach → cards blancas o peach aclarado
+- Mantener contraste alto y legibilidad.
+
+## 5.2 Página de solicitud de demo (`/demo`) con bifurcación por perfil
+**Objetivo:** convertir sin fricción y con claridad.
+- Estructura:
+  - Hero corto (título + subtítulo)
+  - 2 cards grandes (perfil)
+  - Refuerzo de confianza
+  - CTA redundante al final (opcional)
+- Card 1: Estación/PDV
+  - Título + descripción + bullets
+  - CTA: link/iframe a `FORM_ESTACION_URL`
+- Card 2: Proveedor
+  - Título + descripción + bullets
+  - CTA: link/iframe a `FORM_PROVEEDOR_URL`
+- Reglas:
+  - Textos claros, sin presión comercial
+  - Botones grandes y accesibles (público senior)
+  - No backend propio: todo va a Google Forms
+
+## 5.3 Blog estático (`/blog` y `/blog/:slug`)
+### `/blog` listado
+- Cards con:
+  - Categoría (Preapertura / Avance / Mejora / Promoción)
+  - Título
+  - Fecha
+  - Extracto 1–2 líneas
+  - CTA “Leer noticia”
+- Orden: más reciente primero.
+- CTA secundario visible: “Solicitar demo”.
+
+### `/blog/:slug` detalle
+**Estructura obligatoria**
+1) Hero del post:
+   - Categoría
+   - Título
+   - Fecha
+   - Bajada (2 líneas)
+2) Cuerpo del contenido:
+   - H2/H3, listas, párrafos
+   - Tono corporativo y claro
+3) CTA intermedio (reutilizable):
+   - Título: “¿Quieres ver cómo aplica a tu caso?”
+   - Texto corto
+   - Botones:
+     - Demo estación/PDV (→ `/demo` o directo a `FORM_ESTACION_URL`)
+     - Demo proveedor (→ `/demo` o directo a `FORM_PROVEEDOR_URL`)
+4) Cierre del post:
+   - Texto de continuidad
+5) CTA final:
+   - Botón primario “Solicitar demo”
+   - Botón secundario “Volver al blog”
+6) (Opcional según tipo de post):
+   - CTA terciario “Ir a la tienda” (externo → `https://www.shopeess.com`, nueva pestaña)
+
+## 5.4 Sistema de CTAs (reutilizable)
+- CTA primario global:
+  - “Solicitar demo” (→ `/demo`)
+- CTAs segmentados:
+  - “Demo estación/PDV” (→ `FORM_ESTACION_URL` o `/demo` preseleccionado)
+  - “Demo proveedor” (→ `FORM_PROVEEDOR_URL` o `/demo` preseleccionado)
+- CTAs secundarios:
+  - “Ver cómo funciona” (ancla a sección “Cómo funciona”)
+  - “Leer noticia” (a post)
+  - “Ver todas las publicaciones” (a `/blog`)
+- CTAs informativos (blog, opcional según post):
+  - “Asistir a evento” (Google Form)
+  - “Participar en encuesta” (Google Form)
+  - “Enviar opinión” (Google Form)
+- CTA terciario:
+  - “Ir a la tienda” (externo → `https://www.shopeess.com`, nueva pestaña, no competir con CTA principal)
+
+## 5.5 Metadatos para compartir (WhatsApp / redes)
+**Objetivo:** al compartir cualquier URL, debe aparecer tarjeta con:
+- Título
+- Resumen
+- Imagen destacada
+
+**Obligatorio en:** `/`, `/blog`, `/blog/:slug`, `/demo`, páginas legales, 404.
+- `title`
+- `meta description`
+- Open Graph:
+  - `og:title`, `og:description`, `og:image`, `og:url`, `og:type`
+- Twitter:
+  - `twitter:card` = `summary_large_image`
+
+**Plantillas recomendadas**
+- Home:
+  - `og:type = website`
+  - `og:image = /og/home.jpg`
+- Demo:
+  - `og:image = /og/demo.jpg`
+- Blog listado:
+  - `og:image = /og/blog.jpg`
+- Blog detalle:
+  - `og:type = article`
+  - `og:image = /og/blog/{slug}.jpg`
+  - `og:description` = extracto corto del post (140–160 chars)
+
+> Nota: si no hay imagen específica por post, usar fallback `/og/blog-default.jpg`.
+
+## 5.6 Página 404
+- Mensaje claro (no técnico) + recuperación:
+  - Botón primario: “Volver al inicio” (`/`)
+  - Botón secundario: “Ir al blog” (`/blog`)
+  - Botón terciario: “Solicitar demo” (`/demo`)
+  - (Opcional) CTA cuarto: “Ir a la tienda” (externo a `https://www.shopeess.com`)
+- Mantener header + footer corporativo.
+
+## 5.7 Footer corporativo global
+Footer presente en TODAS las páginas.
+
+**Columnas**
+1) Marca
+   - Logo
+   - Eslogan: “Logística simplificada, mayor rentabilidad.”
+2) Enlaces rápidos
+   - Inicio
+   - Cómo funciona
+   - Beneficios
+   - Para quién
+   - Blog
+   - Solicitar demo
+   - Tienda (externo `https://www.shopeess.com`)
+3) Legal
+   - Política de privacidad (`/privacy`)
+   - Aviso legal (`/legal`)
+   - Política de cookies (`/cookies`)
+4) Contacto
+   - Email: `info@shopeess.com` (mailto)
+   - Link: “Unirse al canal de comunicación” (externo → `CANAL_COMUNICACION_URL`, nueva pestaña)
+
+**Subfooter**
+- `© {AÑO_ACTUAL} Shopes. Todos los derechos reservados.`
+- `Desarrollado por ismanoprojects.com` (enlace externo, nueva pestaña)
+
+## 5.8 QA funcional (obligatorio)
+Antes de dar por finalizado:
+- No hay enlaces rotos (internos/externos/forms/canal/tienda)
+- Anclas de landing navegan correctamente
+- CTAs segmentados llevan a forms correctos (estación vs proveedor)
+- Navegación coherente en todas las páginas (header/footer)
+- 404 aparece en rutas inexistentes
+- Open Graph muestra tarjeta correcta al compartir en WhatsApp/redes
+- Animaciones respetan `prefers-reduced-motion`
+
+---
+
+# 6. Lineamientos de Diseño UI/UX
+
+## 6.1 Estilo visual
+- Moderno + corporativo + confiable
+- Adecuado para público senior (50+)
+- Jerarquía marcada: títulos grandes, descripciones cortas, bullets claros
+- Evitar estética juvenil/experimental o excesivamente recargada
+
+## 6.2 Tipografía
+- Headings: serif corporativa (ej. DM Serif Display o equivalente)
+- Body/UI: sans legible (ej. Inter o equivalente)
+- Tamaños recomendados:
+  - Body: 16–18 (evitar <16)
+  - H1: 30–48 según breakpoint
+- Line-height generoso, espaciado consistente
+
+## 6.3 Paleta y tokens
+- Primary / Navy: `#1F2E4A`
+- Background: `#F7F8FA`
+- Surface Peach: `#F6E2D7`
+- Accent / CTA: `#F08A24`
+- Accent hover: `#C96512` (si se usa)
+- Text: `#111827`
+- Muted: `#6B7280`
+- Border: `#E5E7EB`
+
+## 6.4 Sistema cromático por sección (obligatorio)
+Alternancia secuencial A→B→C en la landing:
+- Sección 1 (Hero): A Navy
+- Sección 2 (Problema): B Claro
+- Sección 3 (Qué es): C Peach
+- Sección 4 (Cómo funciona): A Navy
+- Sección 5 (IA): B Claro
+- Sección 6 (Beneficios): C Peach
+- Sección 7 (Para quién): A Navy
+- Sección 8 (Red): B Claro
+- Sección 9 (Oportunidad): C Peach
+- Sección 10 (CTA final): A Navy
+- Sección 11 (Blog teaser): B Claro
+
+## 6.5 Cards complementarias (obligatorio)
+- Fondo Navy:
+  - Cards: blanco/claro, texto oscuro en card, CTA naranja
+  - Texto fuera de card: blanco/gris claro
+- Fondo Claro:
+  - Cards: blanco + borde suave
+- Fondo Peach:
+  - Cards: blanco o peach aclarado, texto navy/oscuro
+- Contraste alto siempre.
+
+## 6.6 Animaciones (estilo apple.com)
+**Objetivo:** suavidad al cargar contenido y al recorrer secciones.
+
+- Animación por sección al entrar en viewport:
+  - Fade-in + translate suave (ej. 20px → 0)
+  - Duración: 400–700ms
+  - Easing: ease-out/cubic-bezier suave
+  - Stagger ligero dentro de sección: título → descripción → cards
+- Ejecutar una sola vez por sesión (no repetir al volver a scrollear).
+- No animar: header, footer, iframes/forms, elementos críticos de lectura.
+- Accesibilidad: si `prefers-reduced-motion = reduce`, desactivar animaciones y mostrar todo estático.
+
+## 6.7 Componentes UI
+- Botón primario (CTA): fondo naranja, alto contraste
+- Botón secundario: outline (navy o blanco según fondo)
+- Estados: hover/active/focus visibles
+- Cards: radio suave, sombras sutiles, padding generoso
+- Navegación: sticky, clara, sin ruido
+
+---
+
+# 7. Alcance del Proyecto (Scope)
+
+## Incluido
+- Landing page corporativa completa (11 secciones) con:
+  - Descripción obligatoria por sección
+  - Sistema de color alternado por sección (3 fondos)
+  - Cards complementarias
+  - Animaciones suaves estilo apple.com + soporte reduced motion
+- Blog estático:
+  - `/blog` listado
+  - `/blog/:slug` detalle con CTA intermedio + CTA final
+- Página `/demo`:
+  - Bifurcación Estación/PDV vs Proveedor
+  - Google Forms (embebidos o enlazados)
+- Metadatos SEO + Open Graph para compartir en WhatsApp/redes
+- Footer corporativo completo en todas las páginas
+- Páginas legales básicas (`/privacy`, `/legal`, `/cookies`)
+- Página 404 corporativa
+- QA final: enlaces, navegación, CTAs, OG, responsive, reduced motion
+- Enlace a tienda externa `https://www.shopeess.com` en header y footer (y opcional en posts/404)
+
+## Excluido
+- Panel de administración / CMS
+- Login / autenticación
+- Backend propio (DB, RLS, CRM, guardado de formularios)
+- Multidioma
+- Automatizaciones avanzadas (integraciones, webhooks, tracking complejo)
+- Generación automática de imágenes OG por post (si no se define proceso)
+- Funcionalidad de e-commerce dentro de este sitio (la tienda es externa)
+
+---
+
+## Anexo A — Copy base de secciones (resumen operativo)
+> Ajustar naming final (Shopes vs Shooppess) de forma consistente en todo el sitio.
+
+- Hero:
+  - H1: La central de compras digital para estaciones de servicio y proveedores
+  - Sub: Un único entorno para comprar con claridad…
+  - Claim: Logística simplificada, mayor rentabilidad.
+  - CTA: Solicitar demo (+ Ver cómo funciona)
+
+- Problema:
+  - Enfatizar: pedidos dispersos, catálogos desactualizados, precios cambiantes, llamadas largas, errores de stock/cantidades.
+
+- Qué es:
+  - Plataforma B2B que conecta estaciones y proveedores, ordena compra y aporta trazabilidad/control/datos.
+
+- Cómo funciona:
+  - Stepper 5 pasos (acceso zona, carrito multiproveedor, normalización catálogos, confirmación/división, acompañamiento).
+
+- IA:
+  - “Para ti es simple, para nosotros la complejidad está controlada.”
+
+- Beneficios:
+  - Agiliza operaciones, reduce errores, proceso organizado, reducción tiempo, aumento control.
+
+- Para quién:
+  - 2 cards con beneficios específicos y CTA segmentado.
+
+- Red:
+  - Métricas y respaldo sectorial (texto + cards).
+
+- Oportunidad:
+  - Cards con cifras y “demanda predecible”.
+
+- CTA final:
+  - 2 botones: demo estación/PDV y demo proveedor.
+
+- Blog teaser:
+  - 3–4 posts + CTA a blog.
+
+---
+
+## Anexo B — Metadatos (plantilla)
+Reemplazar `SITE_DOMAIN` por dominio real del sitio.
+
+```html
+<!-- Home -->
+<title>Shopes | Logística simplificada, mayor rentabilidad</title>
+<meta name="description" content="Plataforma B2B que conecta estaciones de servicio y proveedores en un único entorno de compra." />
+<meta property="og:title" content="Shopes – Logística simplificada, mayor rentabilidad" />
+<meta property="og:description" content="Central de compras digital para estaciones de servicio y proveedores. Un flujo profesional de principio a fin." />
+<meta property="og:image" content="/og/home.jpg" />
+<meta property="og:url" content="SITE_DOMAIN/" />
+<meta property="og:type" content="website" />
+<meta name="twitter:card" content="summary_large_image" />
+
+<!-- Blog listado -->
+<title>Blog | Shopes</title>
+<meta name="description" content="Noticias, avances y mejoras del proyecto." />
+<meta property="og:title" content="Blog de Shopes" />
+<meta property="og:description" content="Últimas noticias, avances y comunicaciones del proyecto." />
+<meta property="og:image" content="/og/blog.jpg" />
+<meta property="og:url" content="SITE_DOMAIN/blog" />
+<meta property="og:type" content="website" />
+
+<!-- Blog post (dinámico por slug) -->
+<title>{tituloPost} | Shopes</title>
+<meta name="description" content="{extractoPost}" />
+<meta property="og:title" content="{tituloPost}" />
+<meta property="og:description" content="{extractoPost}" />
+<meta property="og:image" content="/og/blog/{slug}.jpg" />
+<meta property="og:url" content="SITE_DOMAIN/blog/{slug}" />
+<meta property="og:type" content="article" />
+
+<!-- Demo -->
+<title>Solicitar demo | Shopes</title>
+<meta name="description" content="Elige tu perfil y agenda una demo adaptada a tu operativa." />
+<meta property="og:title" content="Solicitar demo de Shopes" />
+<meta property="og:description" content="Estación/punto de venta o proveedor: agenda una demo en minutos." />
+<meta property="og:image" content="/og/demo.jpg" />
+<meta property="og:url" content="SITE_DOMAIN/demo" />
+<meta property="og:type" content="website" />

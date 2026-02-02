@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html class="light" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Shopeess - Central de Compras Digital</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&amp;family=Playfair+Display:wght@700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#f08a24",
+                        "navy-dark": "#1F2E4A",
+                        "navy-deep": "#162135",
+                        "indigo-mesh": "#2d346b",
+                        "peach-light": "#F6E2D7",
+                        "gray-light": "#F7F8FA",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"],
+                        "serif": ["Playfair Display", "serif"],
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "2xl": "1.5rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style type="text/tailwindcss">
+        @layer utilities {
+            .mesh-gradient-navy {
+                background: radial-gradient(at 0% 0%, #1F2E4A 0%, transparent 50%),
+                            radial-gradient(at 100% 0%, #2d346b 0%, transparent 50%),
+                            radial-gradient(at 100% 100%, #162135 0%, transparent 50%),
+                            radial-gradient(at 0% 100%, #1F2E4A 0%, transparent 50%),
+                            #162135;
+            }
+            .glass-nav {
+                @apply bg-white/70 backdrop-blur-md border-b border-white/20;
+            }
+            .glass-card {
+                @apply bg-white/10 backdrop-blur-xl border border-white/20 shadow-xl;
+            }
+            .glass-card-light {
+                @apply bg-white/40 backdrop-blur-md border border-white/50 shadow-lg;
+            }
+            .peach-mesh {
+                background: radial-gradient(circle at 70% 30%, rgba(240, 138, 36, 0.15) 0%, transparent 50%),
+                            radial-gradient(circle at 10% 80%, rgba(246, 226, 215, 1) 0%, transparent 50%),
+                            #F6E2D7;
+            }
+            .soft-float {
+                filter: blur(80px);
+                opacity: 0.4;
+            }
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .serif-heading {
+            font-family: 'Playfair Display', serif;
+        }
+    </style>
+</head>
+<body class="bg-white font-display text-[#1c140d] antialiased">
+<header class="sticky top-0 z-50 w-full glass-nav">
+<div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+<div class="flex items-center gap-2">
+<div class="text-primary">
+<svg class="w-8 h-8" fill="currentColor" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+<path d="M4 42.4379C4 42.4379 14.0962 36.0744 24 41.1692C35.0664 46.8624 44 42.2078 44 42.2078L44 7.01134C44 7.01134 35.068 11.6577 24.0031 5.96913C14.0971 0.876274 4 7.27094 4 7.27094L4 42.4379Z"></path>
+</svg>
+</div>
+<h1 class="text-2xl font-black tracking-tight text-navy-dark">Shopeess</h1>
+</div>
+<nav class="hidden lg:flex items-center gap-8">
+<a class="text-sm font-semibold text-navy-dark hover:text-primary transition-colors" href="#">Inicio</a>
+<a class="text-sm font-semibold text-navy-dark hover:text-primary transition-colors" href="#">Cómo funciona</a>
+<a class="text-sm font-semibold text-navy-dark hover:text-primary transition-colors" href="#">Beneficios</a>
+<a class="text-sm font-semibold text-navy-dark hover:text-primary transition-colors" href="#">Para quién</a>
+<a class="text-sm font-semibold text-navy-dark hover:text-primary transition-colors" href="#">Blog</a>
+<a class="flex items-center gap-1 text-sm font-semibold text-navy-dark hover:text-primary transition-colors" href="#">
+                Tienda
+                <span class="material-symbols-outlined text-sm">open_in_new</span>
+</a>
+</nav>
+<div class="flex items-center gap-4">
+<button class="bg-primary text-white px-6 py-2.5 rounded-lg text-sm font-bold shadow-lg shadow-orange-500/20 hover:scale-[1.02] transition-all">
+                Solicitar demo
+            </button>
+</div>
+</div>
+</header>
+<section class="mesh-gradient-navy py-28 md:py-40 relative overflow-hidden">
+<div class="absolute -top-24 -left-24 w-96 h-96 bg-indigo-500/20 rounded-full blur-[100px]"></div>
+<div class="absolute bottom-0 right-0 w-[500px] h-[500px] bg-primary/10 rounded-full blur-[120px]"></div>
+<div class="max-w-7xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-12 gap-16 items-center relative z-10">
+<div class="lg:col-span-8 space-y-10">
+<h1 class="serif-heading text-white text-5xl md:text-[5rem] leading-[1.05] font-extrabold tracking-tight">
+                La central de compras <span class="text-primary">digital</span> para el sector
+            </h1>
+<p class="text-white/80 text-xl md:text-2xl max-w-2xl leading-relaxed font-light">
+                Un único entorno para comprar con claridad, control y trazabilidad. Diseñado para la excelencia operativa de estaciones y proveedores.
+            </p>
+<div class="flex flex-wrap gap-5 pt-4">
+<button class="bg-primary text-white px-10 py-5 rounded-xl text-lg font-bold shadow-2xl shadow-orange-500/30 hover:brightness-110 hover:-translate-y-1 transition-all">
+                    Solicitar demo
+                </button>
+<button class="bg-white/10 border border-white/20 backdrop-blur-md text-white px-10 py-5 rounded-xl text-lg font-bold hover:bg-white/20 transition-all">
+                    Ver cómo funciona
+                </button>
+</div>
+</div>
+<div class="lg:col-span-4 hidden lg:block">
+<div class="glass-card p-10 rounded-3xl">
+<div class="space-y-10">
+<div class="flex items-center gap-5 text-white">
+<div class="w-12 h-12 bg-primary/20 rounded-full flex items-center justify-center border border-primary/30">
+<span class="material-symbols-outlined text-primary text-3xl">verified</span>
+</div>
+<span class="text-xl font-medium">Control Centralizado</span>
+</div>
+<div class="flex items-center gap-5 text-white">
+<div class="w-12 h-12 bg-white/10 rounded-full flex items-center justify-center border border-white/20">
+<span class="material-symbols-outlined text-primary text-3xl">insights</span>
+</div>
+<span class="text-xl font-medium">Analítica en Tiempo Real</span>
+</div>
+<div class="flex items-center gap-5 text-white">
+<div class="w-12 h-12 bg-white/10 rounded-full flex items-center justify-center border border-white/20">
+<span class="material-symbols-outlined text-primary text-3xl">inventory_2</span>
+</div>
+<span class="text-xl font-medium">Stock Optimizado</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="bg-gray-light py-32 px-6 relative overflow-hidden">
+<div class="absolute -top-40 -right-40 w-[600px] h-[600px] bg-blue-100/60 rounded-full soft-float"></div>
+<div class="absolute -bottom-40 -left-40 w-[600px] h-[600px] bg-orange-100/60 rounded-full soft-float"></div>
+<div class="max-w-7xl mx-auto text-center mb-20 relative z-10">
+<span class="text-primary font-bold tracking-[0.2em] uppercase text-sm mb-4 block">El Desafío</span>
+<h2 class="serif-heading text-4xl md:text-6xl text-navy-dark font-extrabold mb-8">
+            Optimice su gestión hoy
+        </h2>
+<p class="text-xl text-gray-500 max-w-3xl mx-auto leading-relaxed font-medium">
+            Los procesos fragmentados generan ineficiencias que afectan su rentabilidad diaria. Identificamos y eliminamos los obstáculos.
+        </p>
+</div>
+<div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-10 relative z-10">
+<div class="glass-card-light p-10 rounded-3xl group hover:-translate-y-2 transition-all duration-300">
+<div class="w-16 h-16 bg-white rounded-2xl shadow-sm flex items-center justify-center mb-8 group-hover:shadow-md transition-shadow">
+<span class="material-symbols-outlined text-4xl text-navy-dark">format_list_bulleted</span>
+</div>
+<h3 class="text-2xl font-bold mb-4 text-navy-dark">Pedidos dispersos</h3>
+<p class="text-gray-600 leading-relaxed text-lg">
+                Gestión centralizada para evitar la fragmentación de pedidos y la pérdida de tiempo en múltiples canales.
+            </p>
+</div>
+<div class="glass-card-light p-10 rounded-3xl group hover:-translate-y-2 transition-all duration-300">
+<div class="w-16 h-16 bg-white rounded-2xl shadow-sm flex items-center justify-center mb-8 group-hover:shadow-md transition-shadow">
+<span class="material-symbols-outlined text-4xl text-navy-dark">trending_down</span>
+</div>
+<h3 class="text-2xl font-bold mb-4 text-navy-dark">Precios cambiantes</h3>
+<p class="text-gray-600 leading-relaxed text-lg">
+                Monitoreo en tiempo real de las variaciones del mercado para asegurar siempre el mejor margen operativo.
+            </p>
+</div>
+<div class="glass-card-light p-10 rounded-3xl group hover:-translate-y-2 transition-all duration-300">
+<div class="w-16 h-16 bg-white rounded-2xl shadow-sm flex items-center justify-center mb-8 group-hover:shadow-md transition-shadow">
+<span class="material-symbols-outlined text-4xl text-navy-dark">report_problem</span>
+</div>
+<h3 class="text-2xl font-bold mb-4 text-navy-dark">Errores de stock</h3>
+<p class="text-gray-600 leading-relaxed text-lg">
+                Control total de inventario para eliminar discrepancias y evitar roturas de stock imprevistas.
+            </p>
+</div>
+</div>
+</section>
+<section class="peach-mesh py-32 px-6 overflow-hidden relative">
+<div class="max-w-7xl mx-auto flex flex-col lg:flex-row items-center gap-20 relative z-10">
+<div class="lg:w-1/2 space-y-10">
+<h2 class="serif-heading text-4xl md:text-6xl text-navy-dark font-extrabold leading-tight">
+                Qué es Shopeess
+            </h2>
+<p class="text-2xl text-navy-dark/70 leading-relaxed max-w-xl font-light">
+                La plataforma B2B que conecta el sector para simplificar la logística. Somos el puente digital entre estaciones de servicio y proveedores.
+            </p>
+<div class="space-y-6">
+<div class="flex items-center gap-4 group">
+<div class="w-8 h-8 rounded-full bg-primary/20 flex items-center justify-center group-hover:bg-primary/30 transition-colors">
+<span class="material-symbols-outlined text-primary font-bold text-xl">check</span>
+</div>
+<span class="text-xl font-semibold text-navy-dark">Marketplace especializado energético</span>
+</div>
+<div class="flex items-center gap-4 group">
+<div class="w-8 h-8 rounded-full bg-primary/20 flex items-center justify-center group-hover:bg-primary/30 transition-colors">
+<span class="material-symbols-outlined text-primary font-bold text-xl">check</span>
+</div>
+<span class="text-xl font-semibold text-navy-dark">Integración directa con sistemas ERP</span>
+</div>
+<div class="flex items-center gap-4 group">
+<div class="w-8 h-8 rounded-full bg-primary/20 flex items-center justify-center group-hover:bg-primary/30 transition-colors">
+<span class="material-symbols-outlined text-primary font-bold text-xl">check</span>
+</div>
+<span class="text-xl font-semibold text-navy-dark">Trazabilidad completa de pagos</span>
+</div>
+</div>
+<div class="pt-6">
+<button class="bg-navy-dark text-white px-10 py-5 rounded-xl text-lg font-bold shadow-xl hover:bg-navy-dark/90 hover:scale-[1.02] transition-all">
+                    Descubrir la plataforma
+                </button>
+</div>
+</div>
+<div class="lg:w-1/2 relative">
+<div class="relative bg-white/40 backdrop-blur-xl p-8 rounded-[2.5rem] shadow-2xl border border-white/40">
+<div class="grid grid-cols-2 gap-6">
+<div class="bg-white/80 p-10 rounded-3xl flex flex-col items-center justify-center text-center shadow-lg border border-white/20">
+<span class="material-symbols-outlined text-6xl text-navy-dark mb-4">local_gas_station</span>
+<p class="font-bold text-navy-dark text-xl">Estaciones</p>
+</div>
+<div class="bg-white/80 p-10 rounded-3xl flex flex-col items-center justify-center text-center shadow-lg border border-white/20">
+<span class="material-symbols-outlined text-6xl text-navy-dark mb-4">factory</span>
+<p class="font-bold text-navy-dark text-xl">Proveedores</p>
+</div>
+</div>
+<div class="absolute inset-0 flex items-center justify-center pointer-events-none">
+<div class="w-20 h-20 bg-primary text-white rounded-full flex items-center justify-center shadow-2xl transform scale-125 border-[6px] border-white ring-8 ring-primary/5">
+<span class="material-symbols-outlined text-4xl animate-spin-slow">sync</span>
+</div>
+</div>
+<div class="mt-8 bg-navy-dark/5 p-8 rounded-3xl text-center border border-navy-dark/5">
+<p class="text-sm font-bold uppercase tracking-[0.2em] text-navy-dark/40 mb-4">Flujo de Datos Shopeess</p>
+<div class="h-3 w-full bg-gray-200/50 rounded-full overflow-hidden">
+<div class="h-full bg-primary w-2/3 shadow-[0_0_20px_rgba(240,138,36,0.5)]"></div>
+</div>
+</div>
+</div>
+<div class="absolute -z-10 -bottom-10 -right-10 w-48 h-48 bg-primary/20 rounded-full blur-3xl"></div>
+</div>
+</div>
+</section>
+<footer class="bg-white py-20 px-6 border-t border-gray-100">
+<div class="max-w-7xl mx-auto">
+<div class="flex flex-col md:flex-row justify-between items-center gap-12">
+<div class="flex items-center gap-3">
+<div class="text-primary">
+<svg class="w-8 h-8" fill="currentColor" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+<path d="M4 42.4379C4 42.4379 14.0962 36.0744 24 41.1692C35.0664 46.8624 44 42.2078 44 42.2078L44 7.01134C44 7.01134 35.068 11.6577 24.0031 5.96913C14.0971 0.876274 4 7.27094 4 7.27094L4 42.4379Z"></path>
+</svg>
+</div>
+<h2 class="text-2xl font-bold text-navy-dark">Shopeess</h2>
+</div>
+<div class="flex gap-10">
+<a class="text-gray-500 hover:text-primary font-medium transition-colors" href="#">Privacidad</a>
+<a class="text-gray-500 hover:text-primary font-medium transition-colors" href="#">Términos</a>
+<a class="text-gray-500 hover:text-primary font-medium transition-colors" href="#">Contacto</a>
+</div>
+<div class="text-gray-400 text-sm font-medium">
+                © 2024 Shopeess. La gestión inteligente del sector.
+            </div>
+</div>
+</div>
+</footer>
+
+</body></html>

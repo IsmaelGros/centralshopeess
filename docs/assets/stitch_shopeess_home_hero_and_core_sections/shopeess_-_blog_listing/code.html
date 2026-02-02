@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html class="light" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Shopeess - Blog Listing</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;900&amp;family=Lora:wght@500;600;700&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#f08a24",
+                        "background-light": "#FDFCFB",
+                        "background-dark": "#0B1120",
+                        "navy": "#1F2E4A",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"],
+                        "serif": ["Lora", "serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "1rem",
+                        "2xl": "1.5rem",
+                        "full": "9999px"
+                    },
+                    boxShadow: {
+                        'premium': '0 20px 50px -12px rgba(31, 46, 74, 0.1)',
+                        'premium-hover': '0 30px 60px -12px rgba(240, 138, 36, 0.15)',
+                    }
+                },
+            },
+        }
+    </script>
+<style type="text/tailwindcss">
+        .glass-border {
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            backdrop-filter: blur(8px);
+        }
+        .dark .glass-border {
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .bg-mesh {
+            background-color: #f8f7f6;
+            background-image: 
+                radial-gradient(at 0% 0%, rgba(240, 138, 36, 0.05) 0px, transparent 50%),
+                radial-gradient(at 100% 0%, rgba(31, 46, 74, 0.05) 0px, transparent 50%);
+        }
+        .dark .bg-mesh {
+            background-color: #0B1120;
+            background-image: 
+                radial-gradient(at 0% 0%, rgba(240, 138, 36, 0.1) 0px, transparent 50%),
+                radial-gradient(at 100% 0%, rgba(31, 46, 74, 0.2) 0px, transparent 50%);
+        }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="bg-mesh font-display text-navy dark:text-white transition-colors duration-300 min-h-screen relative overflow-x-hidden">
+<div class="fixed top-[-10%] left-[-10%] w-[40%] h-[40%] bg-primary/5 rounded-full blur-[120px] pointer-events-none z-0"></div>
+<div class="fixed bottom-[10%] right-[-5%] w-[30%] h-[30%] bg-navy/5 dark:bg-primary/5 rounded-full blur-[100px] pointer-events-none z-0"></div>
+<div class="relative z-10 layout-container flex h-full grow flex-col">
+<header class="flex items-center justify-between whitespace-nowrap border-b border-solid border-navy/5 dark:border-white/5 px-6 lg:px-40 py-4 bg-white/70 dark:bg-navy/80 backdrop-blur-md sticky top-0 z-50">
+<div class="flex items-center gap-8">
+<div class="flex items-center gap-4 text-navy dark:text-primary">
+<div class="size-7">
+<svg fill="none" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+<path d="M4 42.4379C4 42.4379 14.0962 36.0744 24 41.1692C35.0664 46.8624 44 42.2078 44 42.2078L44 7.01134C44 7.01134 35.068 11.6577 24.0031 5.96913C14.0971 0.876274 4 7.27094 4 7.27094L4 42.4379Z" fill="currentColor"></path>
+</svg>
+</div>
+<h2 class="text-navy dark:text-white text-2xl font-black leading-tight tracking-tight">Shopeess</h2>
+</div>
+<nav class="hidden md:flex items-center gap-9">
+<a class="text-navy/70 dark:text-white/70 text-sm font-semibold hover:text-primary transition-colors" href="#">Platform</a>
+<a class="text-navy/70 dark:text-white/70 text-sm font-semibold hover:text-primary transition-colors" href="#">Solutions</a>
+<a class="text-navy/70 dark:text-white/70 text-sm font-semibold hover:text-primary transition-colors" href="#">Pricing</a>
+<a class="text-primary text-sm font-bold border-b-2 border-primary pb-0.5" href="#">Blog</a>
+</nav>
+</div>
+<div class="flex flex-1 justify-end gap-4 lg:gap-8 items-center">
+<label class="hidden lg:flex flex-col min-w-40 !h-10 max-w-64">
+<div class="flex w-full flex-1 items-stretch rounded-full h-full overflow-hidden border border-navy/10 dark:border-white/10 bg-white/50 dark:bg-white/5 px-4">
+<div class="text-navy/40 dark:text-white/40 flex items-center justify-center">
+<span class="material-symbols-outlined text-[20px]">search</span>
+</div>
+<input class="form-input border-none bg-transparent focus:ring-0 text-navy dark:text-white placeholder:text-navy/30 dark:placeholder:text-white/30 text-sm w-full" placeholder="Buscar noticias..." value=""/>
+</div>
+</label>
+<button class="flex min-w-[140px] cursor-pointer items-center justify-center rounded-full h-11 px-6 bg-navy dark:bg-primary text-white text-sm font-bold hover:bg-primary transition-all shadow-lg hover:shadow-primary/20">
+<span>Solicitar demo</span>
+</button>
+</div>
+</header>
+<main class="flex-1">
+<div class="px-6 lg:px-40 py-16">
+<div class="max-w-[1200px] mx-auto">
+<div class="flex flex-col gap-4 mb-16 text-center lg:text-left">
+<span class="text-primary font-bold tracking-[0.2em] uppercase text-xs">Shopeess Insights</span>
+<h1 class="text-navy dark:text-white text-5xl lg:text-6xl font-serif font-bold leading-tight tracking-tight">Noticias y Actualidad</h1>
+<p class="text-navy/50 dark:text-white/50 text-xl max-w-2xl font-light">Manténgase al día con los avances técnicos, mejoras de producto y novedades estratégicas del ecosistema Shopeess.</p>
+</div>
+<div class="mb-14 overflow-x-auto no-scrollbar">
+<div class="flex items-center gap-2 p-1 bg-navy/5 dark:bg-white/5 rounded-full w-fit mx-auto lg:mx-0">
+<a class="px-8 py-2.5 bg-white dark:bg-primary text-navy dark:text-white rounded-full text-sm font-bold shadow-sm" href="#">Todos</a>
+<a class="px-8 py-2.5 text-navy/60 dark:text-white/60 hover:text-navy dark:hover:text-white text-sm font-semibold transition-all rounded-full" href="#">Preapertura</a>
+<a class="px-8 py-2.5 text-navy/60 dark:text-white/60 hover:text-navy dark:hover:text-white text-sm font-semibold transition-all rounded-full" href="#">Mejora</a>
+<a class="px-8 py-2.5 text-navy/60 dark:text-white/60 hover:text-navy dark:hover:text-white text-sm font-semibold transition-all rounded-full" href="#">Actualización</a>
+<a class="px-8 py-2.5 text-navy/60 dark:text-white/60 hover:text-navy dark:hover:text-white text-sm font-semibold transition-all rounded-full" href="#">Evento</a>
+</div>
+</div>
+<div class="flex flex-col lg:flex-row gap-16">
+<div class="flex-1 flex flex-col gap-16">
+<div class="group cursor-pointer relative">
+<div class="absolute inset-0 bg-primary/5 rounded-[2rem] blur-2xl transform translate-y-4 opacity-0 group-hover:opacity-100 transition-all duration-500"></div>
+<div class="relative flex flex-col lg:flex-row items-stretch gap-0 rounded-[2rem] bg-white/60 dark:bg-white/5 glass-border overflow-hidden shadow-premium hover:shadow-premium-hover transition-all duration-500">
+<div class="w-full lg:w-1/2 overflow-hidden">
+<div class="w-full h-full min-h-[300px] bg-center bg-no-repeat bg-cover group-hover:scale-105 transition-transform duration-700" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDPbn_wl-brBMArPWwcFdL52cSNDy2Knn6dcBXRAUoF4Z0piQ3YJtbk7RsJG3PuylEjBBZaBvySGPbMi5W1oEXIvuJv0BGKN8lYPcBSUramsuAnCPXiTon8KtabUoJJvbU25d7KlVpnuxMHiGC8qdVneP4Vpw4XJi2yH-gtZuEShapnha69acLU9Y9CYAw-BewpgZoYGXVLL2LwQXYT07kxTlc744fCPbdZ4ygj2TT70tinf0bG9iWsyaRkH_OKeGN2nRcm-F7R44y4");'></div>
+</div>
+<div class="flex flex-1 flex-col justify-center gap-6 p-8 lg:p-12">
+<div class="flex items-center gap-4">
+<span class="px-4 py-1.5 bg-primary text-white text-[10px] font-black uppercase tracking-[0.15em] rounded-full">Destacado</span>
+<span class="text-navy/40 dark:text-white/40 text-xs font-semibold tracking-wider uppercase">15 de Octubre, 2023</span>
+</div>
+<h2 class="text-navy dark:text-white text-3xl lg:text-4xl font-serif font-bold leading-[1.15] group-hover:text-primary transition-colors">Shopeess revoluciona la gestión de inventarios con IA</h2>
+<p class="text-navy/60 dark:text-white/60 text-lg font-light leading-relaxed line-clamp-3">
+                                            Descubra cómo nuestra nueva integración de inteligencia artificial está ayudando a los comercios a predecir la demanda estacional y reducir el stock muerto significativamente mediante algoritmos predictivos de vanguardia.
+                                        </p>
+<div class="flex items-center gap-3 text-navy dark:text-white font-bold text-sm mt-4 group/btn">
+<span class="border-b-2 border-primary/30 group-hover/btn:border-primary transition-all pb-1">Leer noticia completa</span>
+<span class="material-symbols-outlined text-primary group-hover/btn:translate-x-2 transition-transform">arrow_forward</span>
+</div>
+</div>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-10">
+<article class="flex flex-col group cursor-pointer relative">
+<div class="w-full aspect-[16/10] rounded-[1.5rem] overflow-hidden glass-border shadow-premium group-hover:shadow-premium-hover transition-all duration-500 mb-6">
+<div class="w-full h-full bg-center bg-cover bg-no-repeat group-hover:scale-110 transition-transform duration-700" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCtrjPP5_fvmYVQHOWsA8VBBy4o5GT5SRYXd18iPeJB2O17hQlFMh-N1eerIBlEgQXuBaAuSS15ee3aw-aNjCRqVHE54WQ05_hWz3Orf3lqOfptbS88vGXsX8qTyUkKmdLIweGCRPZH_lsp8-gc15IQ2A-od4kJbdqMrl_0vQ6unu7SOjIpXjnzy7FjjE1j3AttDyjWM6oyEGEiftjUn4gIS9PSQsh8IjeekVYJV8YKznQeIJIS4pPi02N6c-tgxSHge54evc5YT0Gk");'></div>
+</div>
+<div class="flex flex-col gap-3 px-2">
+<div class="flex items-center justify-between">
+<span class="text-[10px] font-black uppercase text-primary tracking-[0.2em]">Preapertura</span>
+<span class="text-navy/40 dark:text-white/40 text-[10px] font-bold uppercase tracking-widest">Oct 10, 2023</span>
+</div>
+<h3 class="text-2xl font-serif font-bold text-navy dark:text-white group-hover:text-primary transition-colors leading-tight">Lanzamiento de la fase de preapertura en CDMX</h3>
+<p class="text-navy/50 dark:text-white/50 text-base leading-relaxed line-clamp-2 font-light">Exploramos los detalles de nuestra expansión inicial y el impacto en el mercado local con nuevos aliados estratégicos.</p>
+<div class="inline-flex items-center gap-2 text-navy dark:text-white text-sm font-bold mt-2 group/link">
+<span class="border-b border-transparent group-hover/link:border-primary transition-all">Leer noticia</span>
+<span class="material-symbols-outlined text-[18px] text-primary group-hover/link:translate-x-1 transition-transform">east</span>
+</div>
+</div>
+</article>
+<article class="flex flex-col group cursor-pointer relative">
+<div class="w-full aspect-[16/10] rounded-[1.5rem] overflow-hidden glass-border shadow-premium group-hover:shadow-premium-hover transition-all duration-500 mb-6">
+<div class="w-full h-full bg-center bg-cover bg-no-repeat group-hover:scale-110 transition-transform duration-700" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDytoUjHKEYUSFqeRo6hFifE0JlZqOTBCy7iWksTlQIT7x6PCMSPPfQ_Db7kz5IRPCq29QIFLZqEclCzxfRINfVkfYw5aEE-ULv4aBIrGRYRYZHzQX9AWfKd4xBYyb-siM4vSYJnu_YiqZyaW0lLICsYNoTJZ648aqt2lav57QG_yQmLbc19qfvIHcIDM6yR8ARv9HNZq_Sgp6p9sZVFzzNCUhtGdNvM2Oe7oVez-HPld9FWtJmRLyfXlbjnG2gAkPsp3yQCdUL7tEp");'></div>
+</div>
+<div class="flex flex-col gap-3 px-2">
+<div class="flex items-center justify-between">
+<span class="text-[10px] font-black uppercase text-primary tracking-[0.2em]">Mejora</span>
+<span class="text-navy/40 dark:text-white/40 text-[10px] font-bold uppercase tracking-widest">Oct 08, 2023</span>
+</div>
+<h3 class="text-2xl font-serif font-bold text-navy dark:text-white group-hover:text-primary transition-colors leading-tight">Optimización de la pasarela de pagos</h3>
+<p class="text-navy/50 dark:text-white/50 text-base leading-relaxed line-clamp-2 font-light">Reducción de tiempos de carga en un 15% y mejora sustancial en la conversión del checkout móvil.</p>
+<div class="inline-flex items-center gap-2 text-navy dark:text-white text-sm font-bold mt-2 group/link">
+<span class="border-b border-transparent group-hover/link:border-primary transition-all">Leer noticia</span>
+<span class="material-symbols-outlined text-[18px] text-primary group-hover/link:translate-x-1 transition-transform">east</span>
+</div>
+</div>
+</article>
+<article class="flex flex-col group cursor-pointer relative">
+<div class="w-full aspect-[16/10] rounded-[1.5rem] overflow-hidden glass-border shadow-premium group-hover:shadow-premium-hover transition-all duration-500 mb-6">
+<div class="w-full h-full bg-center bg-cover bg-no-repeat group-hover:scale-110 transition-transform duration-700" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuA2vcgyapzv_alSCsTeapvygFfUWa_CLhpmQl8ZGb7c9nLzmB_-9BgCq_6XgXJxT5yBd4FBbJHAYz_xEKHekKTQibkRYGXkq9uW6C99SQvLBB-UV5nMswuPqP3KLM9WpmpJq_eGp3qJ1PstGSbWw_LCxArA_NseL9y9DTWqxFJKMfl6cNWinFkYFIC0q0_FItY3KLZl3GTlnlRbYqr-seffnmGfCp8zW17O1QT_xfSg5eOGOaAyOa7KpatoeJpe-rGRLenGNngm21k4");'></div>
+</div>
+<div class="flex flex-col gap-3 px-2">
+<div class="flex items-center justify-between">
+<span class="text-[10px] font-black uppercase text-primary tracking-[0.2em]">Actualización</span>
+<span class="text-navy/40 dark:text-white/40 text-[10px] font-bold uppercase tracking-widest">Oct 05, 2023</span>
+</div>
+<h3 class="text-2xl font-serif font-bold text-navy dark:text-white group-hover:text-primary transition-colors leading-tight">Nuevas plantillas personalizables</h3>
+<p class="text-navy/50 dark:text-white/50 text-base leading-relaxed line-clamp-2 font-light">Diseños vanguardistas pensados exclusivamente para potenciar la experiencia de usuario y conversión.</p>
+<div class="inline-flex items-center gap-2 text-navy dark:text-white text-sm font-bold mt-2 group/link">
+<span class="border-b border-transparent group-hover/link:border-primary transition-all">Leer noticia</span>
+<span class="material-symbols-outlined text-[18px] text-primary group-hover/link:translate-x-1 transition-transform">east</span>
+</div>
+</div>
+</article>
+<article class="flex flex-col group cursor-pointer relative">
+<div class="w-full aspect-[16/10] rounded-[1.5rem] overflow-hidden glass-border shadow-premium group-hover:shadow-premium-hover transition-all duration-500 mb-6">
+<div class="w-full h-full bg-center bg-cover bg-no-repeat group-hover:scale-110 transition-transform duration-700" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCDdsh6QlhzFaKgU4mb4WFQO3klsltWlN-wRGbCFm_gfBDmEdSzdFdD3uhf-60_9YNipzxdqu1mGzcaS4K3A1AApEv6nWpls_AP0g4MnZmvwCBPM2L6UhaJG7bPrfusKc1q_s7c--RC_k2d9XX_a_iSRXNqa0monTeajtiT-7d6GGv0KYjvmZTIZQrle46VI7wOo-i78H42VxZv3eJ3JF_lrW2HmTb2F2A6Tugat24ArntkRmvVGv_GVOgEFhKsvQ7V0yxE9L9A7t-0");'></div>
+</div>
+<div class="flex flex-col gap-3 px-2">
+<div class="flex items-center justify-between">
+<span class="text-[10px] font-black uppercase text-primary tracking-[0.2em]">Evento</span>
+<span class="text-navy/40 dark:text-white/40 text-[10px] font-bold uppercase tracking-widest">Oct 01, 2023</span>
+</div>
+<h3 class="text-2xl font-serif font-bold text-navy dark:text-white group-hover:text-primary transition-colors leading-tight">Shopeess en el eCommerce Summit</h3>
+<p class="text-navy/50 dark:text-white/50 text-base leading-relaxed line-clamp-2 font-light">Resumen de nuestra participación, aprendizajes compartidos y tendencias para el mercado global.</p>
+<div class="inline-flex items-center gap-2 text-navy dark:text-white text-sm font-bold mt-2 group/link">
+<span class="border-b border-transparent group-hover/link:border-primary transition-all">Leer noticia</span>
+<span class="material-symbols-outlined text-[18px] text-primary group-hover/link:translate-x-1 transition-transform">east</span>
+</div>
+</div>
+</article>
+</div>
+<div class="flex justify-center items-center gap-3 mt-8 py-12 border-t border-navy/5 dark:border-white/5">
+<button class="size-11 flex items-center justify-center rounded-full glass-border text-navy/60 dark:text-white/60 hover:bg-primary hover:text-white transition-all">
+<span class="material-symbols-outlined text-[20px]">chevron_left</span>
+</button>
+<button class="size-11 flex items-center justify-center rounded-full bg-navy dark:bg-primary text-white font-bold shadow-lg">1</button>
+<button class="size-11 flex items-center justify-center rounded-full glass-border text-navy/60 dark:text-white/60 hover:bg-white/50 dark:hover:bg-white/10 hover:text-navy dark:hover:text-white transition-all">2</button>
+<button class="size-11 flex items-center justify-center rounded-full glass-border text-navy/60 dark:text-white/60 hover:bg-white/50 dark:hover:bg-white/10 hover:text-navy dark:hover:text-white transition-all">3</button>
+<span class="text-navy/20 dark:text-white/20 px-2 font-black">•••</span>
+<button class="size-11 flex items-center justify-center rounded-full glass-border text-navy/60 dark:text-white/60 hover:bg-primary hover:text-white transition-all">
+<span class="material-symbols-outlined text-[20px]">chevron_right</span>
+</button>
+</div>
+</div>
+<aside class="w-full lg:w-80 flex flex-col gap-10">
+<div class="sticky top-28 p-10 rounded-[2rem] bg-navy text-white shadow-2xl flex flex-col gap-8 overflow-hidden relative">
+<div class="absolute -top-12 -right-12 size-48 bg-primary/20 rounded-full blur-[60px]"></div>
+<div class="absolute -bottom-10 -left-10 size-32 bg-white/5 rounded-full blur-[40px]"></div>
+<div class="relative z-10 flex flex-col gap-6">
+<div class="size-14 bg-white/10 backdrop-blur-md rounded-2xl flex items-center justify-center text-primary border border-white/10">
+<span class="material-symbols-outlined text-3xl">rocket_launch</span>
+</div>
+<h4 class="text-3xl font-serif font-bold leading-tight">Escale su visión hoy</h4>
+<p class="text-white/60 text-base leading-relaxed font-light">Descubra por qué los líderes del mercado confían en Shopeess para gestionar su crecimiento omnicanal.</p>
+<button class="w-full bg-primary hover:bg-white hover:text-navy text-white font-black py-4 rounded-xl transition-all shadow-xl active:scale-[0.98] uppercase tracking-widest text-xs">
+                                        Solicitar Demo
+                                    </button>
+<div class="flex items-center gap-2 justify-center">
+<div class="flex -space-x-2">
+<div class="size-6 rounded-full bg-white/20 border border-navy"></div>
+<div class="size-6 rounded-full bg-white/30 border border-navy"></div>
+<div class="size-6 rounded-full bg-white/40 border border-navy"></div>
+</div>
+<span class="text-white/40 text-[10px] font-bold uppercase tracking-wider">Únase a +500 empresas</span>
+</div>
+</div>
+</div>
+<div class="p-10 rounded-[2rem] bg-white/40 dark:bg-white/5 glass-border flex flex-col gap-6">
+<div class="flex flex-col gap-2">
+<h4 class="text-xl font-serif font-bold text-navy dark:text-white leading-tight">Boletín Premium</h4>
+<p class="text-navy/50 dark:text-white/50 text-sm font-light">Reciba análisis de mercado y actualizaciones exclusivas cada martes.</p>
+</div>
+<div class="flex flex-col gap-4">
+<input class="w-full px-5 py-4 rounded-xl bg-white/50 dark:bg-navy border-navy/5 dark:border-white/5 focus:ring-primary focus:border-primary text-sm shadow-inner" placeholder="Email corporativo" type="email"/>
+<button class="w-full bg-navy/5 dark:bg-white/10 text-navy dark:text-white hover:bg-primary hover:text-white font-bold py-4 rounded-xl text-xs uppercase tracking-widest transition-all">
+                                        Suscribirse
+                                    </button>
+</div>
+<p class="text-navy/30 dark:text-white/30 text-[10px] text-center italic">Respetamos su privacidad al 100%.</p>
+</div>
+</aside>
+</div>
+</div>
+</div>
+</main>
+<footer class="bg-navy dark:bg-black text-white px-6 lg:px-40 py-24 relative overflow-hidden">
+<div class="absolute top-0 left-1/2 -translate-x-1/2 w-full h-[1px] bg-gradient-to-r from-transparent via-primary/30 to-transparent"></div>
+<div class="max-w-[1200px] mx-auto grid grid-cols-1 md:grid-cols-4 gap-16 border-b border-white/5 pb-20 mb-12">
+<div class="flex flex-col gap-8">
+<div class="flex items-center gap-3 text-primary">
+<div class="size-8">
+<svg fill="none" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+<path d="M4 42.4379C4 42.4379 14.0962 36.0744 24 41.1692C35.0664 46.8624 44 42.2078 44 42.2078L44 7.01134C44 7.01134 35.068 11.6577 24.0031 5.96913C14.0971 0.876274 4 7.27094 4 7.27094L4 42.4379Z" fill="currentColor"></path>
+</svg>
+</div>
+<h2 class="text-white text-2xl font-black">Shopeess</h2>
+</div>
+<p class="text-white/40 text-sm leading-relaxed font-light">
+                        Liderando la transformación digital para la gestión de inventarios y ventas omnicanal a nivel global.
+                    </p>
+</div>
+<div>
+<h5 class="text-white font-bold mb-8 text-[11px] uppercase tracking-[0.25em]">Ecosistema</h5>
+<ul class="flex flex-col gap-4 text-white/40 text-sm">
+<li><a class="hover:text-primary transition-colors" href="#">Características</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Integraciones</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Planes Enterprise</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Soporte 24/7</a></li>
+</ul>
+</div>
+<div>
+<h5 class="text-white font-bold mb-8 text-[11px] uppercase tracking-[0.25em]">Comunidad</h5>
+<ul class="flex flex-col gap-4 text-white/40 text-sm">
+<li><a class="hover:text-primary transition-colors" href="#">Historias de Éxito</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Centro de Ayuda</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Documentación API</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Webinars</a></li>
+</ul>
+</div>
+<div>
+<h5 class="text-white font-bold mb-8 text-[11px] uppercase tracking-[0.25em]">Legal</h5>
+<ul class="flex flex-col gap-4 text-white/40 text-sm">
+<li><a class="hover:text-primary transition-colors" href="#">Aviso de Privacidad</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Términos de Servicio</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Compliance</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Cookies</a></li>
+</ul>
+</div>
+</div>
+<div class="max-w-[1200px] mx-auto flex flex-col md:flex-row justify-between items-center gap-8 text-white/20 text-[11px] font-bold uppercase tracking-widest">
+<p>© 2023 Shopeess Global Inc. All rights reserved.</p>
+<div class="flex gap-6">
+<a class="size-10 rounded-full bg-white/5 border border-white/5 flex items-center justify-center hover:bg-primary/20 hover:text-primary hover:border-primary/50 transition-all" href="#">
+<span class="material-symbols-outlined text-[18px]">public</span>
+</a>
+<a class="size-10 rounded-full bg-white/5 border border-white/5 flex items-center justify-center hover:bg-primary/20 hover:text-primary hover:border-primary/50 transition-all" href="#">
+<span class="material-symbols-outlined text-[18px]">alternate_email</span>
+</a>
+</div>
+</div>
+</footer>
+</div>
+
+</body></html>
